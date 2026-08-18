@@ -24,8 +24,11 @@ const helloAgent = inngest.createFunction(
       const zeroOrOne = Math.random() > 0.5 ? 1 : 0;
       if (zeroOrOne === 0) throw new Error("Something wnet wrong");
       console.log("Email notification went");
+      step.sendEvent("green-flag");
       return { email: true };
     });
+    //catch the event from different agents
+    step.waitForEvent("gree-flag", async () => {});
   },
 );
 
